@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overscroll-behavior: none;
+}
+
+:root {
+  --color-bg: 255 255 255; /* White */
+  --color-card: 255 255 255;
+  --color-text: 106 30 43; /* Maroon */
+  --color-subtext: 142 59 75;
+  --color-border: 232 211 200;
+  --color-accent: 169 63 85;
+  --color-accent-hover: 141 50 69;
+  --color-dark: 74 21 32;
+  --color-dark-hover: 51 14 21;
+}
+
+body.pastel-theme {
+  --color-bg: 255 255 255; /* White */
+  --color-card: 255 255 255;
+  --color-text: 74 64 58;
+  --color-subtext: 138 129 124;
+  --color-border: 235 229 223;
+  --color-accent: 242 216 213;
+  --color-accent-hover: 232 197 192;
+  --color-dark: 127 111 102;
+  --color-dark-hover: 109 95 87;
+}
+
+@layer base {
+  html {
+    @apply overscroll-none;
+  }
+  body {
+    @apply bg-ethereal-bg text-ethereal-text font-sans antialiased overscroll-none;
+  }
+}
+
+@layer components {
+  /* Ethereal Buttons */
+  .btn-primary {
+    @apply px-6 py-3 bg-ethereal-accent text-ethereal-text font-medium rounded-md
+           hover:bg-ethereal-accentHover active:scale-95 transition-all duration-300
+           shadow-sm hover:shadow focus:outline-none focus:ring-2
+           focus:ring-ethereal-accent focus:ring-offset-2 disabled:opacity-50
+           disabled:cursor-not-allowed text-sm uppercase tracking-wider;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white text-ethereal-text font-medium rounded-md
+           border border-ethereal-border hover:bg-ethereal-bg active:scale-95
+           transition-all duration-300 shadow-sm hover:shadow
+           focus:outline-none focus:ring-2 focus:ring-ethereal-border focus:ring-offset-2 text-sm uppercase tracking-wider;
+  }
+
+  .btn-dark {
+    @apply px-6 py-3 bg-ethereal-dark text-white font-medium rounded-md
+           hover:bg-ethereal-darkHover active:scale-95 transition-all duration-300
+           shadow-sm hover:shadow focus:outline-none focus:ring-2
+           focus:ring-ethereal-dark focus:ring-offset-2 text-sm uppercase tracking-wider;
+  }
+
+  /* Ethereal Cards */
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-ethereal-border
+           hover:shadow-md transition-shadow duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border-b-2 border-ethereal-border bg-transparent
+           focus:outline-none focus:border-ethereal-dark
+           transition-colors duration-300 placeholder:text-ethereal-subtext rounded-none;
+  }
+
+  .label {
+    @apply block text-xs font-bold text-ethereal-subtext mb-1 tracking-widest uppercase;
+  }
+
+  .page-title {
+    @apply text-4xl lg:text-5xl font-normal text-ethereal-text font-display mb-2;
+  }
+
+  .section-title {
+    @apply text-2xl font-normal text-ethereal-text font-display;
+  }
+
+  /* Data Table */
+  .table-container {
+    @apply overflow-x-auto bg-white;
+  }
+
+  .data-table {
+    @apply w-full text-sm text-left;
+  }
+
+  .data-table thead {
+    @apply border-b border-ethereal-border;
+  }
+
+  .data-table th {
+    @apply px-6 py-4 font-bold text-ethereal-subtext uppercase text-[10px] tracking-widest;
+  }
+
+  .data-table td {
+    @apply px-6 py-5 text-ethereal-text border-b border-ethereal-border/50 font-medium;
+  }
+
+  .data-table tbody tr {
+    @apply hover:bg-ethereal-bg/50 transition-colors duration-200;
+  }
+}
